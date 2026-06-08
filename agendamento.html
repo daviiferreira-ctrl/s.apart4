@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Dados Pessoais</title>
+    <!-- Forçando a atualização do CSS com o ?v=99 -->
+    <link rel="stylesheet" href="css/stylecopy.css?v=99">
+
+    <!-- ESTE BLOCO ABAIXO OBRIGA O NAVEGADOR A ENCOLHER OS CAMPOS IMEDIATAMENTE -->
+    <style>
+        .form-row-tempo {
+            display: flex !important;
+            gap: 20px !important;
+            width: 100% !important;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-group-tempo {
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .form-group-tempo input {
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Nossa clínica de agendamento do Vetket</div>
+            <ul class="menu">
+                <li><a href="base.html">Início</a></li>
+                <li><a href="agendamento.html">Agendamento</a></li>
+                <li><a href="listar.html">Listar</a></li>
+                <li><a href="adocao.php">Adotar</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="login.php">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="form-section">
+        <h2>Dados do agendamento</h2>
+
+        <form method="POST" class="form-card">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+                 
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="telefone">Telefone:</label>
+            <input type="text" id="telefone" name="telefone" required pattern="[0-9]{8,}">
+
+            <label for="especie">Especie:</label>
+            <input type="text" id="especie" name="especie" required >
+
+            <!-- Divs corrigidas que jogam os dois campos lado a lado -->
+            <div class="form-row-tempo">
+                <div class="form-group-tempo">
+                    <label for="agendamento">Data de agendamento:</label>
+                    <input type="date" id="agendamento" name="agendamento" required >
+                </div>
+        
+                <div class="form-group-tempo">
+                    <label for="horario">Horário de agendamento:</label>
+                    <input type="time" id="horario" name="horario" required >
+                </div>
+            </div>
+
+            <button type="submit">Agendar</button>
+        </form>
+
+        <div class="container">
+            <div class="vetke.jpeg">
+                <img src="img/vetke.jpeg" width="600">
+            </div>
+        </div>
+    </section>
+</body>
+</html>
